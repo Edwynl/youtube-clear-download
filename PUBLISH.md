@@ -6,7 +6,7 @@
 
 iPhone / iPad 的 Scriptable 脚本放在 `ios/` 目录，会随静态网站公开发布，用户可以在网页里打开或复制代码。
 
-网站支持中文 / English 切换。PayPal 支持按钮在 `app.js` 里配置，不要把 PayPal Secret 或任何 API 密钥写进前端。
+网站支持中文 / English 切换。Windows 安装包下载由 PayPal Checkout 解锁，不要把 PayPal Secret 或任何 API 密钥写进前端。
 
 当前公开下载页：
 
@@ -51,21 +51,30 @@ npm run build
 8. 如果 iOS 脚本有更新，同步 `download-site/ios/` 里的脚本文件。
 9. 上传整个 `download-site` 文件夹。
 
-## 配置 PayPal 支持按钮
+## 配置 PayPal 付款后下载
 
-在 `download-site/app.js` 里修改：
+在 PayPal Developer 创建 App，然后把下面环境变量加到 Vercel 项目 `youtube-clear-download`：
 
-```js
-paypalSupportUrl: ''
+```text
+PAYPAL_ENV=sandbox
+PAYPAL_CLIENT_ID=你的 PayPal Client ID
+PAYPAL_CLIENT_SECRET=你的 PayPal Client Secret
+PAYPAL_CURRENCY=AUD
+PAYPAL_AMOUNT=5.00
+PAYPAL_ITEM_NAME=YouTube Clear Windows Installer
+DOWNLOAD_URL=https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe
+DOWNLOAD_TOKEN_SECRET=生成一串至少 32 位的随机字符串
 ```
 
-填入你的公开 PayPal 收款链接，例如：
+测试通过后，把 `PAYPAL_ENV` 改成：
 
-```js
-paypalSupportUrl: 'https://www.paypal.com/paypalme/yourname/5AUD'
+```text
+PAYPAL_ENV=live
 ```
 
-只填写公开付款链接。不要填写 PayPal Client Secret、API Secret、账户密码或任何私密 Token。
+`PAYPAL_CLIENT_SECRET`、`DOWNLOAD_TOKEN_SECRET` 只能放在 Vercel 环境变量里，不能写进 `app.js`、HTML 或公开仓库。
+
+当前 `DOWNLOAD_URL` 仍然指向公开 GitHub Release。这样可以实现“网站按钮付款后解锁”，但懂技术的人仍可能绕过网页直接访问 Release 链接。若要强保护，应把安装包放到私有对象存储，并让 `/api/download` 返回短期签名链接。
 
 ## 部署到 Vercel
 

@@ -40,7 +40,7 @@
         <h1 id="hero-title">YouTube Clear</h1>
         <p class="hero-text" data-i18n="heroText">Windows 桌面版和 iPhone Scriptable 版集中下载，支持登录账号、页面清理和播放体验优化。</p>
         <div class="hero-actions" id="download">
-          <a class="primary-action" id="download-link" href="https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe">
+          <a class="primary-action" id="download-link" href="#support">
             <span class="action-icon" aria-hidden="true">↓</span>
             <span data-i18n="downloadWindows">下载 Windows 安装包</span>
           </a>
@@ -149,13 +149,14 @@
       <div class="section-inner support-layout">
         <div>
           <p class="eyebrow">PayPal</p>
-          <h2 data-i18n="supportTitle">支持开发者</h2>
-          <p data-i18n="supportText">如果这个工具帮到了你，可以通过 PayPal 支持后续维护。下载仍然开放，支持完全自愿。</p>
+          <h2 data-i18n="supportTitle">付款后下载</h2>
+          <p data-i18n="supportText">Windows 安装包需要通过 PayPal 付款后解锁。iPhone Scriptable 脚本仍可直接复制使用。</p>
         </div>
         <div class="support-card">
-          <p class="support-amount" data-i18n="supportAmount">建议支持：A$5 或任意金额</p>
-          <a class="paypal-action" id="paypal-link" href="#" target="_blank" rel="noopener" data-i18n="paypalButton">使用 PayPal 支持</a>
-          <p class="support-note" id="paypal-note" data-i18n="paypalNotConfigured">PayPal 收款链接尚未配置。请在 app.js 里填写你的 PayPal.me 或 PayPal hosted button 链接。</p>
+          <p class="support-amount" id="checkout-price">A$5.00</p>
+          <div id="paypal-buttons" class="paypal-buttons"></div>
+          <a class="paypal-action disabled" id="paid-download-link" href="#support" data-i18n="downloadLocked">付款后下载</a>
+          <p class="support-note" id="checkout-status" data-i18n="checkoutNotConfigured">PayPal Checkout 尚未配置。请先在 Vercel 环境变量里加入 PayPal Client ID 和 Secret。</p>
         </div>
       </div>
     </section>

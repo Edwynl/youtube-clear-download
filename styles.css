@@ -493,6 +493,10 @@ h2 {
   background: #f7f9fc;
 }
 
+.paypal-buttons {
+  min-height: 46px;
+}
+
 .support-amount {
   margin: 0 !important;
   color: var(--ink) !important;

@@ -1,12 +1,8 @@
 const release = {
   version: '2.3.0',
   fileName: 'YouTube.Clear-Setup-2.3.0.exe',
-  downloadUrl: 'https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe',
   fileSize: '96.9 MB',
-  sha256: '4C1D4AA2E3FC17FD95FC1A89243BD1AE182E4B4EA979782D8BCD5A2D98EEE57B',
-  // Replace this with your real PayPal.me or PayPal hosted button URL.
-  // Example: 'https://www.paypal.com/paypalme/yourname/5AUD'
-  paypalSupportUrl: 'https://paypal.me/edwynluo'
+  sha256: '4C1D4AA2E3FC17FD95FC1A89243BD1AE182E4B4EA979782D8BCD5A2D98EEE57B'
 };
 
 const translations = {
@@ -18,7 +14,7 @@ const translations = {
     navVerify: '校验',
     heroEyebrow: 'Windows 桌面版',
     heroText: 'Windows 桌面版和 iPhone Scriptable 版集中下载，支持登录账号、页面清理和播放体验优化。',
-    downloadWindows: '下载 Windows 安装包',
+    downloadWindows: '付款解锁 Windows 下载',
     iphoneInstall: 'iPhone 安装',
     supportDeveloper: '支持开发者',
     factVersion: '版本',
@@ -48,12 +44,16 @@ const translations = {
     iosStep5: '点运行按钮，首次运行时允许在 Scriptable App 内打开 WebView。',
     iosStep6: '想放到桌面：打开快捷指令，添加 Scriptable 的 <strong>Run Script</strong> 动作，选择脚本，并打开 <strong>Run In App</strong>。',
     iosNote: '<strong>重要：</strong>不要用快捷指令的小窗口运行，必须启用 Scriptable 的 Run In App，否则脚本无法完整注入 WebView。',
-    supportTitle: '支持开发者',
-    supportText: '如果这个工具帮到了你，可以通过 PayPal 支持后续维护。下载仍然开放，支持完全自愿。',
-    supportAmount: '建议支持：A$5 或任意金额',
-    paypalButton: '使用 PayPal 支持',
-    paypalNotConfigured: 'PayPal 收款链接尚未配置。请在 app.js 里填写你的 PayPal.me 或 PayPal hosted button 链接。',
-    paypalReady: '将打开 PayPal 安全付款页面。谢谢你的支持。',
+    supportTitle: '付款后下载',
+    supportText: 'Windows 安装包需要通过 PayPal 付款后解锁。iPhone Scriptable 脚本仍可直接复制使用。',
+    downloadLocked: '付款后下载',
+    checkoutLoading: '正在加载 PayPal Checkout...',
+    checkoutNotConfigured: 'PayPal Checkout 尚未配置。请先在 Vercel 环境变量里加入 PayPal Client ID 和 Secret。',
+    checkoutReady: '请选择 PayPal 完成付款，付款成功后下载按钮会自动启用。',
+    checkoutCreating: '正在创建 PayPal 订单...',
+    checkoutCapturing: '正在确认付款...',
+    checkoutComplete: '付款完成。下载按钮已启用，有效期 15 分钟。',
+    checkoutFailed: '付款没有完成，请稍后再试。',
     installEyebrow: '安装步骤',
     installTitle: '下载后这样安装',
     installStep1: '关闭旧版 YouTube Clear。',
@@ -77,7 +77,7 @@ const translations = {
     navVerify: 'Verify',
     heroEyebrow: 'Windows desktop',
     heroText: 'Download the Windows desktop app and iPhone Scriptable version in one place, with account login, page cleanup, and playback improvements.',
-    downloadWindows: 'Download Windows Installer',
+    downloadWindows: 'Pay to Unlock Windows Download',
     iphoneInstall: 'iPhone Setup',
     supportDeveloper: 'Support Developer',
     factVersion: 'Version',
@@ -107,12 +107,16 @@ const translations = {
     iosStep5: 'Tap Run. On first run, allow Scriptable to open the WebView in the app.',
     iosStep6: 'To add it to the Home Screen, create a Shortcut with Scriptable <strong>Run Script</strong>, choose the script, and enable <strong>Run In App</strong>.',
     iosNote: '<strong>Important:</strong> Do not run it in the small Shortcuts window. Enable Scriptable Run In App so the WebView injection works correctly.',
-    supportTitle: 'Support the Developer',
-    supportText: 'If this tool helps you, you can support future maintenance through PayPal. Downloads remain open, and support is completely optional.',
-    supportAmount: 'Suggested support: A$5 or any amount',
-    paypalButton: 'Support with PayPal',
-    paypalNotConfigured: 'PayPal payment link is not configured yet. Add your PayPal.me or PayPal hosted button URL in app.js.',
-    paypalReady: 'This opens PayPal secure checkout. Thank you for the support.',
+    supportTitle: 'Pay to Download',
+    supportText: 'The Windows installer unlocks after PayPal payment. The iPhone Scriptable scripts remain available to copy directly.',
+    downloadLocked: 'Download after payment',
+    checkoutLoading: 'Loading PayPal Checkout...',
+    checkoutNotConfigured: 'PayPal Checkout is not configured yet. Add PayPal Client ID and Secret in Vercel environment variables first.',
+    checkoutReady: 'Use PayPal to complete payment. The download button will unlock automatically after payment.',
+    checkoutCreating: 'Creating PayPal order...',
+    checkoutCapturing: 'Confirming payment...',
+    checkoutComplete: 'Payment complete. The download button is enabled for 15 minutes.',
+    checkoutFailed: 'Payment was not completed. Please try again.',
     installEyebrow: 'Install steps',
     installTitle: 'Install after download',
     installStep1: 'Close the old YouTube Clear app.',
@@ -137,8 +141,10 @@ const hashValue = document.getElementById('hash-value');
 const copyHashButton = document.getElementById('copy-hash');
 const copyScriptButtons = document.querySelectorAll('.copy-script');
 const languageButtons = document.querySelectorAll('[data-lang]');
-const paypalLink = document.getElementById('paypal-link');
-const paypalNote = document.getElementById('paypal-note');
+const checkoutPrice = document.getElementById('checkout-price');
+const checkoutStatus = document.getElementById('checkout-status');
+const paidDownloadLink = document.getElementById('paid-download-link');
+const paypalButtons = document.getElementById('paypal-buttons');
 
 const savedLanguage = localStorage.getItem('ytclear-language');
 let currentLanguage = savedLanguage || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
@@ -163,30 +169,100 @@ function applyLanguage(language) {
   languageButtons.forEach((button) => {
     button.classList.toggle('active', button.dataset.lang === currentLanguage);
   });
-  configurePayPal();
+  if (paidDownloadLink.classList.contains('disabled')) {
+    paidDownloadLink.textContent = t('downloadLocked');
+  }
 }
 
 function configureRelease() {
-  downloadLink.href = release.downloadUrl;
+  downloadLink.href = '#support';
   versionLabel.textContent = release.version;
   sizeLabel.textContent = release.fileSize;
   hashValue.textContent = release.sha256;
 }
 
-function configurePayPal() {
-  const hasPayPalUrl = /^https:\/\/(www\.)?paypal\./i.test(release.paypalSupportUrl);
-  paypalLink.textContent = t('paypalButton');
+function setCheckoutStatus(keyOrText, isRaw = false) {
+  checkoutStatus.textContent = isRaw ? keyOrText : t(keyOrText);
+}
 
-  if (hasPayPalUrl) {
-    paypalLink.href = release.paypalSupportUrl;
-    paypalLink.classList.remove('disabled');
-    paypalLink.setAttribute('aria-disabled', 'false');
-    paypalNote.textContent = t('paypalReady');
-  } else {
-    paypalLink.href = '#support';
-    paypalLink.classList.add('disabled');
-    paypalLink.setAttribute('aria-disabled', 'true');
-    paypalNote.textContent = t('paypalNotConfigured');
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) {
+      existing.addEventListener('load', resolve, { once: true });
+      resolve();
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = src;
+    script.addEventListener('load', resolve, { once: true });
+    script.addEventListener('error', reject, { once: true });
+    document.head.appendChild(script);
+  });
+}
+
+async function configurePayPalCheckout() {
+  setCheckoutStatus('checkoutLoading');
+
+  try {
+    const response = await fetch('/api/config', { cache: 'no-store' });
+    const config = await response.json();
+
+    checkoutPrice.textContent = `${config.currency || 'AUD'} ${config.amount || '5.00'}`;
+
+    if (!config.paypalEnabled || !config.paypalClientId) {
+      paypalButtons.innerHTML = '';
+      paidDownloadLink.classList.add('disabled');
+      paidDownloadLink.href = '#support';
+      setCheckoutStatus('checkoutNotConfigured');
+      return;
+    }
+
+    const params = new URLSearchParams({
+      'client-id': config.paypalClientId,
+      currency: config.currency || 'AUD',
+      intent: 'capture',
+      components: 'buttons'
+    });
+    await loadScript(`https://www.paypal.com/sdk/js?${params.toString()}`);
+
+    paypal.Buttons({
+      createOrder: async () => {
+        setCheckoutStatus('checkoutCreating');
+        const orderResponse = await fetch('/api/create-order', { method: 'POST' });
+        const order = await orderResponse.json();
+        if (!orderResponse.ok) throw new Error(order.error || t('checkoutFailed'));
+        return order.id;
+      },
+      onApprove: async (data) => {
+        setCheckoutStatus('checkoutCapturing');
+        const captureResponse = await fetch('/api/capture-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderID: data.orderID })
+        });
+        const capture = await captureResponse.json();
+        if (!captureResponse.ok) throw new Error(capture.error || t('checkoutFailed'));
+
+        paidDownloadLink.href = capture.downloadUrl;
+        paidDownloadLink.classList.remove('disabled');
+        paidDownloadLink.textContent = t('downloadWindows');
+        setCheckoutStatus('checkoutComplete');
+      },
+      onCancel: () => {
+        setCheckoutStatus('checkoutFailed');
+      },
+      onError: () => {
+        setCheckoutStatus('checkoutFailed');
+      }
+    }).render('#paypal-buttons');
+
+    setCheckoutStatus('checkoutReady');
+  } catch (error) {
+    paypalButtons.innerHTML = '';
+    paidDownloadLink.classList.add('disabled');
+    setCheckoutStatus(error.message || t('checkoutFailed'), true);
   }
 }
 
@@ -228,11 +304,12 @@ languageButtons.forEach((button) => {
   button.addEventListener('click', () => applyLanguage(button.dataset.lang));
 });
 
-paypalLink.addEventListener('click', (event) => {
-  if (paypalLink.classList.contains('disabled')) {
+paidDownloadLink.addEventListener('click', (event) => {
+  if (paidDownloadLink.classList.contains('disabled')) {
     event.preventDefault();
   }
 });
 
 configureRelease();
 applyLanguage(currentLanguage);
+configurePayPalCheckout();
