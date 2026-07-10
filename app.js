@@ -11,6 +11,7 @@ const versionLabel = document.getElementById('version-label');
 const sizeLabel = document.getElementById('size-label');
 const hashValue = document.getElementById('hash-value');
 const copyHashButton = document.getElementById('copy-hash');
+const copyScriptButtons = document.querySelectorAll('.copy-script');
 
 downloadLink.href = release.downloadUrl;
 versionLabel.textContent = release.version;
@@ -27,4 +28,27 @@ copyHashButton.addEventListener('click', async () => {
   } catch (error) {
     copyHashButton.textContent = '手动复制';
   }
+});
+
+copyScriptButtons.forEach((button) => {
+  button.addEventListener('click', async () => {
+    const scriptUrl = button.dataset.scriptUrl;
+    const originalText = button.textContent;
+
+    try {
+      const response = await fetch(scriptUrl);
+      if (!response.ok) throw new Error('Script file not available');
+      const source = await response.text();
+      await navigator.clipboard.writeText(source);
+      button.textContent = '已复制';
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 1400);
+    } catch (error) {
+      button.textContent = '请打开代码复制';
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 1800);
+    }
+  });
 });

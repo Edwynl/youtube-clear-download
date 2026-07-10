@@ -20,6 +20,7 @@
     </a>
     <nav class="site-nav" aria-label="页面导航">
       <a href="#download">下载</a>
+      <a href="#ios">iPhone</a>
       <a href="#install">安装</a>
       <a href="#verify">校验</a>
     </nav>
@@ -30,13 +31,13 @@
       <div class="hero-copy">
         <p class="eyebrow">Windows 桌面版</p>
         <h1 id="hero-title">YouTube Clear</h1>
-        <p class="hero-text">一个可登录账号的 YouTube 桌面 WebView，内置广告拦截、页面清理和媒体快捷键。</p>
+        <p class="hero-text">Windows 桌面版和 iPhone Scriptable 版集中下载，支持登录账号、页面清理和播放体验优化。</p>
         <div class="hero-actions" id="download">
           <a class="primary-action" id="download-link" href="https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe">
             <span class="action-icon" aria-hidden="true">↓</span>
             下载 Windows 安装包
           </a>
-          <a class="secondary-action" href="#verify">查看 SHA256</a>
+          <a class="secondary-action" href="#ios">iPhone 安装</a>
         </div>
       </div>
 
@@ -83,6 +84,56 @@
           <h2>独立安装</h2>
           <p>用户不需要安装 Node.js，也不需要接触源码或命令行。</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section-inner ios-section" id="ios">
+      <div class="section-heading">
+        <p class="eyebrow">iPhone / iPad</p>
+        <h2>手机端使用 Scriptable 安装</h2>
+        <p>iOS 版不是 App Store 应用，而是在 Scriptable 里运行的脚本。先安装 Scriptable，再复制下面的脚本代码。</p>
+      </div>
+
+      <div class="ios-download-grid">
+        <article class="script-card">
+          <div>
+            <p class="script-type">YouTube</p>
+            <h3>视频版脚本</h3>
+            <p>打开移动版 YouTube，适合看视频和登录账号使用。</p>
+          </div>
+          <div class="script-actions">
+            <a class="secondary-action" href="ios/ios-scriptable-youtube.js">打开代码</a>
+            <button type="button" class="copy-script" data-script-url="ios/ios-scriptable-youtube.js">复制代码</button>
+          </div>
+        </article>
+
+        <article class="script-card">
+          <div>
+            <p class="script-type">YouTube Music</p>
+            <h3>音乐版脚本</h3>
+            <p>打开 YouTube Music 网页版，适合音乐播放和锁屏播放场景。</p>
+          </div>
+          <div class="script-actions">
+            <a class="secondary-action" href="ios/ios-scriptable-youtube-music.js">打开代码</a>
+            <button type="button" class="copy-script" data-script-url="ios/ios-scriptable-youtube-music.js">复制代码</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="ios-steps">
+        <h3>安装步骤</h3>
+        <ol class="steps">
+          <li>在 App Store 安装 <strong>Scriptable</strong>。</li>
+          <li>在本页面点需要的脚本，选择“复制代码”。</li>
+          <li>打开 Scriptable，点右上角 <strong>+</strong> 新建脚本。</li>
+          <li>粘贴代码，给脚本命名，例如 <strong>YouTube Clear</strong>。</li>
+          <li>点运行按钮，首次运行时允许在 Scriptable App 内打开 WebView。</li>
+          <li>想放到桌面：打开快捷指令，添加 Scriptable 的 <strong>Run Script</strong> 动作，选择脚本，并打开 <strong>Run In App</strong>。</li>
+        </ol>
+      </div>
+
+      <div class="ios-note">
+        <strong>重要：</strong>不要用快捷指令的小窗口运行，必须启用 Scriptable 的 Run In App，否则脚本无法完整注入 WebView。
       </div>
     </section>
 

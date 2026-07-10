@@ -4,6 +4,8 @@
 
 安装包不放在静态网站里，统一放到 GitHub Release 或对象存储。网站下载按钮只链接到公开下载地址。
 
+iPhone / iPad 的 Scriptable 脚本放在 `ios/` 目录，会随静态网站公开发布，用户可以在网页里打开或复制代码。
+
 当前公开下载页：
 
 ```text
@@ -44,7 +46,8 @@ npm run build
 5. 复制 GitHub Release 里的安装包公开下载地址。
 6. 修改 `download-site/app.js` 里的 `version`、`fileName`、`downloadUrl`、`fileSize` 和 `sha256`。
 7. 修改 `download-site/index.html` 里出现的安装包文件名、版本号和 PowerShell 校验命令。
-8. 上传整个 `download-site` 文件夹。
+8. 如果 iOS 脚本有更新，同步 `download-site/ios/` 里的脚本文件。
+9. 上传整个 `download-site` 文件夹。
 
 ## 创建 GitHub Release
 
