@@ -8,7 +8,7 @@ function getConfig() {
     clientId: process.env.PAYPAL_CLIENT_ID || '',
     clientSecret: process.env.PAYPAL_CLIENT_SECRET || '',
     currency: process.env.PAYPAL_CURRENCY || 'AUD',
-    amount: process.env.PAYPAL_AMOUNT || '5.00',
+    amount: process.env.PAYPAL_AMOUNT || '8.99',
     itemName: process.env.PAYPAL_ITEM_NAME || 'YouTube Clear Windows Installer'
   };
 }

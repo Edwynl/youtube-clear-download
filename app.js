@@ -209,7 +209,7 @@ async function configurePayPalCheckout() {
     const response = await fetch('/api/config', { cache: 'no-store' });
     const config = await response.json();
 
-    checkoutPrice.textContent = `${config.currency || 'AUD'} ${config.amount || '5.00'}`;
+    checkoutPrice.textContent = `${config.currency || 'AUD'} ${config.amount || '8.99'}`;
 
     if (!config.paypalEnabled || !config.paypalClientId) {
       paypalButtons.innerHTML = '';
