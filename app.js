@@ -6,7 +6,7 @@ const release = {
   sha256: '4C1D4AA2E3FC17FD95FC1A89243BD1AE182E4B4EA979782D8BCD5A2D98EEE57B',
   // Replace this with your real PayPal.me or PayPal hosted button URL.
   // Example: 'https://www.paypal.com/paypalme/yourname/5AUD'
-  paypalSupportUrl: ''
+  paypalSupportUrl: 'https://paypal.me/edwynluo'
 };
 
 const translations = {
