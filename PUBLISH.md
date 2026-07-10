@@ -1,6 +1,6 @@
 # YouTube Clear 下载站发布步骤
 
-这个文件夹是一个静态网站，可以直接上传到 GitHub Pages、Cloudflare Pages、Netlify、Vercel 或任意静态文件服务器。
+这个文件夹是一个静态网站，当前正式托管在 Vercel。
 
 安装包不放在静态网站里，统一放到 GitHub Release 或对象存储。网站下载按钮只链接到公开下载地址。
 
@@ -9,7 +9,7 @@ iPhone / iPad 的 Scriptable 脚本放在 `ios/` 目录，会随静态网站公�
 当前公开下载页：
 
 ```text
-https://edwynl.github.io/youtube-clear-download/
+https://youtube-clear-download.vercel.app/
 ```
 
 ## 本地预览
@@ -48,6 +48,32 @@ npm run build
 7. 修改 `download-site/index.html` 里出现的安装包文件名、版本号和 PowerShell 校验命令。
 8. 如果 iOS 脚本有更新，同步 `download-site/ios/` 里的脚本文件。
 9. 上传整个 `download-site` 文件夹。
+
+## 部署到 Vercel
+
+公开下载仓库：
+
+```text
+https://github.com/Edwynl/youtube-clear-download
+```
+
+Vercel 项目：
+
+```text
+youtube-clear-download
+```
+
+生产部署：
+
+```powershell
+vercel deploy --prod --scope luoedwyn-3922s-projects
+```
+
+部署完成后的稳定地址：
+
+```text
+https://youtube-clear-download.vercel.app/
+```
 
 ## 创建 GitHub Release
 
