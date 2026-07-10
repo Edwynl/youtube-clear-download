@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YouTube Clear Windows 桌面版下载页。">
+  <title>YouTube Clear 下载</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="YouTube Clear 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M8 15.5C8 11.9 10.9 9 14.5 9h19C37.1 9 40 11.9 40 15.5v17c0 3.6-2.9 6.5-6.5 6.5h-19C10.9 39 8 36.1 8 32.5v-17Z" fill="currentColor"/>
+          <path d="M21 18.2v11.6l9.2-5.8L21 18.2Z" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span>YouTube Clear</span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#download">下载</a>
+      <a href="#install">安装</a>
+      <a href="#verify">校验</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Windows 桌面版</p>
+        <h1 id="hero-title">YouTube Clear</h1>
+        <p class="hero-text">一个可登录账号的 YouTube 桌面 WebView，内置广告拦截、页面清理和媒体快捷键。</p>
+        <div class="hero-actions" id="download">
+          <a class="primary-action" id="download-link" href="https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe">
+            <span class="action-icon" aria-hidden="true">↓</span>
+            下载 Windows 安装包
+          </a>
+          <a class="secondary-action" href="#verify">查看 SHA256</a>
+        </div>
+      </div>
+
+      <div class="product-panel" aria-label="当前版本信息">
+        <div class="window-topbar" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="screen-preview">
+          <div class="video-frame">
+            <div class="play-button" aria-hidden="true"></div>
+          </div>
+          <div class="preview-row wide"></div>
+          <div class="preview-row"></div>
+          <div class="preview-row short"></div>
+        </div>
+        <dl class="release-facts">
+          <div>
+            <dt>版本</dt>
+            <dd id="version-label">2.3.0</dd>
+          </div>
+          <div>
+            <dt>平台</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div>
+            <dt>大小</dt>
+            <dd id="size-label">约 96.9 MB</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section-strip">
+      <div class="section-inner feature-grid" aria-label="主要功能">
+        <article>
+          <h2>可登录</h2>
+          <p>使用你自己的 YouTube 账号，保留订阅、推荐和播放记录。</p>
+        </article>
+        <article>
+          <h2>三层清理</h2>
+          <p>网络请求拦截、页面广告隐藏、播放器广告兜底跳过。</p>
+        </article>
+        <article>
+          <h2>独立安装</h2>
+          <p>用户不需要安装 Node.js，也不需要接触源码或命令行。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-inner two-column" id="install">
+      <div>
+        <p class="eyebrow">安装步骤</p>
+        <h2>下载后这样安装</h2>
+      </div>
+      <ol class="steps">
+        <li>关闭旧版 YouTube Clear。</li>
+        <li>双击 <strong>YouTube.Clear-Setup-2.3.0.exe</strong>。</li>
+        <li>Windows 如果提示未知发布者，请确认文件来自此下载页。</li>
+        <li>安装完成后，从桌面快捷方式或开始菜单打开。</li>
+      </ol>
+    </section>
+
+    <section class="section-inner verify-layout" id="verify">
+      <div>
+        <p class="eyebrow">防篡改校验</p>
+        <h2>下载后核对 SHA256</h2>
+        <p>如果别人转发安装包，先核对下面的 SHA256。只要文件被改过，校验值就会不一样。</p>
+      </div>
+      <div class="hash-box">
+        <code id="hash-value">4C1D4AA2E3FC17FD95FC1A89243BD1AE182E4B4EA979782D8BCD5A2D98EEE57B</code>
+        <button type="button" id="copy-hash">复制</button>
+      </div>
+      <pre class="command"><code>Get-FileHash ".\YouTube.Clear-Setup-2.3.0.exe" -Algorithm SHA256</code></pre>
+    </section>
+
+    <section class="section-inner notice">
+      <h2>更新方式</h2>
+      <p>以后有新版时，下载新的安装包并覆盖安装即可。通常不需要卸载旧版，也不需要重新登录。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>YouTube Clear v2.3.0</span>
+    <span>仅从可信链接下载，避免运行未知来源安装包。</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

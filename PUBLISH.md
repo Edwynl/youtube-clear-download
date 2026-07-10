@@ -1,0 +1,73 @@
+# YouTube Clear 下载站发布步骤
+
+这个文件夹是一个静态网站，可以直接上传到 GitHub Pages、Cloudflare Pages、Netlify、Vercel 或任意静态文件服务器。
+
+安装包不放在静态网站里，统一放到 GitHub Release 或对象存储。网站下载按钮只链接到公开下载地址。
+
+当前公开下载页：
+
+```text
+https://edwynl.github.io/youtube-clear-download/
+```
+
+## 本地预览
+
+直接双击打开：
+
+```text
+download-site/index.html
+```
+
+或者在项目根目录运行：
+
+```powershell
+python -m http.server 8080 -d download-site
+```
+
+然后打开：
+
+```text
+http://localhost:8080
+```
+
+## 发布新版
+
+1. 修改项目代码。
+2. 更新 `package.json` 里的 `version`。
+3. 运行：
+
+```bash
+npm run build
+```
+
+4. 创建 GitHub Release，并上传新版安装包。
+5. 复制 GitHub Release 里的安装包公开下载地址。
+6. 修改 `download-site/app.js` 里的 `version`、`fileName`、`downloadUrl`、`fileSize` 和 `sha256`。
+7. 修改 `download-site/index.html` 里出现的安装包文件名、版本号和 PowerShell 校验命令。
+8. 上传整个 `download-site` 文件夹。
+
+## 创建 GitHub Release
+
+```powershell
+gh release create v2.3.1 ".\release\YouTube Clear-Setup-2.3.1.exe" --repo Edwynl/youtube-clear-download --title "YouTube Clear v2.3.1" --notes "Windows 安装包发布。"
+```
+
+创建完成后查看公开下载地址：
+
+```powershell
+gh release view v2.3.1 --repo Edwynl/youtube-clear-download --json assets,url
+```
+
+## 生成 SHA256
+
+```powershell
+Get-FileHash ".\release\YouTube Clear-Setup-2.3.0.exe" -Algorithm SHA256
+```
+
+把输出的 `Hash` 填进 `download-site/app.js`。
+
+## 当前 v2.3.0 下载地址
+
+```text
+https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe
+```
