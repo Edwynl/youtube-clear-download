@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="YouTube Clear Windows 桌面版下载页。">
+  <meta name="description" content="YouTube Clear download page for Windows and iPhone.">
   <title>YouTube Clear 下载</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="YouTube Clear 首页">
+    <a class="brand" href="#top" aria-label="YouTube Clear">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 48 48" role="img">
           <path d="M8 15.5C8 11.9 10.9 9 14.5 9h19C37.1 9 40 11.9 40 15.5v17c0 3.6-2.9 6.5-6.5 6.5h-19C10.9 39 8 36.1 8 32.5v-17Z" fill="currentColor"/>
@@ -18,30 +18,38 @@
       </span>
       <span>YouTube Clear</span>
     </a>
-    <nav class="site-nav" aria-label="页面导航">
-      <a href="#download">下载</a>
-      <a href="#ios">iPhone</a>
-      <a href="#install">安装</a>
-      <a href="#verify">校验</a>
-    </nav>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Page navigation">
+        <a href="#download" data-i18n="navDownload">下载</a>
+        <a href="#ios">iPhone</a>
+        <a href="#support" data-i18n="navSupport">支持</a>
+        <a href="#install" data-i18n="navInstall">安装</a>
+        <a href="#verify" data-i18n="navVerify">校验</a>
+      </nav>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang="zh" class="active">中文</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Windows 桌面版</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Windows 桌面版</p>
         <h1 id="hero-title">YouTube Clear</h1>
-        <p class="hero-text">Windows 桌面版和 iPhone Scriptable 版集中下载，支持登录账号、页面清理和播放体验优化。</p>
+        <p class="hero-text" data-i18n="heroText">Windows 桌面版和 iPhone Scriptable 版集中下载，支持登录账号、页面清理和播放体验优化。</p>
         <div class="hero-actions" id="download">
           <a class="primary-action" id="download-link" href="https://github.com/Edwynl/youtube-clear-download/releases/download/v2.3.0/YouTube.Clear-Setup-2.3.0.exe">
             <span class="action-icon" aria-hidden="true">↓</span>
-            下载 Windows 安装包
+            <span data-i18n="downloadWindows">下载 Windows 安装包</span>
           </a>
-          <a class="secondary-action" href="#ios">iPhone 安装</a>
+          <a class="secondary-action" href="#ios" data-i18n="iphoneInstall">iPhone 安装</a>
+          <a class="secondary-action" href="#support" data-i18n="supportDeveloper">支持开发者</a>
         </div>
       </div>
 
-      <div class="product-panel" aria-label="当前版本信息">
+      <div class="product-panel" aria-label="Release information">
         <div class="window-topbar" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
@@ -55,34 +63,34 @@
         </div>
         <dl class="release-facts">
           <div>
-            <dt>版本</dt>
+            <dt data-i18n="factVersion">版本</dt>
             <dd id="version-label">2.3.0</dd>
           </div>
           <div>
-            <dt>平台</dt>
+            <dt data-i18n="factPlatform">平台</dt>
             <dd>Windows x64</dd>
           </div>
           <div>
-            <dt>大小</dt>
-            <dd id="size-label">约 96.9 MB</dd>
+            <dt data-i18n="factSize">大小</dt>
+            <dd id="size-label">96.9 MB</dd>
           </div>
         </dl>
       </div>
     </section>
 
     <section class="section-strip">
-      <div class="section-inner feature-grid" aria-label="主要功能">
+      <div class="section-inner feature-grid" aria-label="Features">
         <article>
-          <h2>可登录</h2>
-          <p>使用你自己的 YouTube 账号，保留订阅、推荐和播放记录。</p>
+          <h2 data-i18n="featureLoginTitle">可登录</h2>
+          <p data-i18n="featureLoginText">使用你自己的 YouTube 账号，保留订阅、推荐和播放记录。</p>
         </article>
         <article>
-          <h2>三层清理</h2>
-          <p>网络请求拦截、页面广告隐藏、播放器广告兜底跳过。</p>
+          <h2 data-i18n="featureCleanTitle">三层清理</h2>
+          <p data-i18n="featureCleanText">网络请求拦截、页面广告隐藏、播放器广告兜底跳过。</p>
         </article>
         <article>
-          <h2>独立安装</h2>
-          <p>用户不需要安装 Node.js，也不需要接触源码或命令行。</p>
+          <h2 data-i18n="featureInstallTitle">独立安装</h2>
+          <p data-i18n="featureInstallText">用户不需要安装 Node.js，也不需要接触源码或命令行。</p>
         </article>
       </div>
     </section>
@@ -90,88 +98,103 @@
     <section class="section-inner ios-section" id="ios">
       <div class="section-heading">
         <p class="eyebrow">iPhone / iPad</p>
-        <h2>手机端使用 Scriptable 安装</h2>
-        <p>iOS 版不是 App Store 应用，而是在 Scriptable 里运行的脚本。先安装 Scriptable，再复制下面的脚本代码。</p>
+        <h2 data-i18n="iosTitle">手机端使用 Scriptable 安装</h2>
+        <p data-i18n="iosIntro">iOS 版不是 App Store 应用，而是在 Scriptable 里运行的脚本。先安装 Scriptable，再复制下面的脚本代码。</p>
       </div>
 
       <div class="ios-download-grid">
         <article class="script-card">
           <div>
             <p class="script-type">YouTube</p>
-            <h3>视频版脚本</h3>
-            <p>打开移动版 YouTube，适合看视频和登录账号使用。</p>
+            <h3 data-i18n="youtubeScriptTitle">视频版脚本</h3>
+            <p data-i18n="youtubeScriptText">打开移动版 YouTube，适合看视频和登录账号使用。</p>
           </div>
           <div class="script-actions">
-            <a class="secondary-action" href="ios/ios-scriptable-youtube.js">打开代码</a>
-            <button type="button" class="copy-script" data-script-url="ios/ios-scriptable-youtube.js">复制代码</button>
+            <a class="secondary-action" href="ios/ios-scriptable-youtube.js" data-i18n="openCode">打开代码</a>
+            <button type="button" class="copy-script" data-script-url="ios/ios-scriptable-youtube.js" data-i18n="copyCode">复制代码</button>
           </div>
         </article>
 
         <article class="script-card">
           <div>
             <p class="script-type">YouTube Music</p>
-            <h3>音乐版脚本</h3>
-            <p>打开 YouTube Music 网页版，适合音乐播放和锁屏播放场景。</p>
+            <h3 data-i18n="musicScriptTitle">音乐版脚本</h3>
+            <p data-i18n="musicScriptText">打开 YouTube Music 网页版，适合音乐播放和锁屏播放场景。</p>
           </div>
           <div class="script-actions">
-            <a class="secondary-action" href="ios/ios-scriptable-youtube-music.js">打开代码</a>
-            <button type="button" class="copy-script" data-script-url="ios/ios-scriptable-youtube-music.js">复制代码</button>
+            <a class="secondary-action" href="ios/ios-scriptable-youtube-music.js" data-i18n="openCode">打开代码</a>
+            <button type="button" class="copy-script" data-script-url="ios/ios-scriptable-youtube-music.js" data-i18n="copyCode">复制代码</button>
           </div>
         </article>
       </div>
 
       <div class="ios-steps">
-        <h3>安装步骤</h3>
+        <h3 data-i18n="iosStepsTitle">安装步骤</h3>
         <ol class="steps">
-          <li>在 App Store 安装 <strong>Scriptable</strong>。</li>
-          <li>在本页面点需要的脚本，选择“复制代码”。</li>
-          <li>打开 Scriptable，点右上角 <strong>+</strong> 新建脚本。</li>
-          <li>粘贴代码，给脚本命名，例如 <strong>YouTube Clear</strong>。</li>
-          <li>点运行按钮，首次运行时允许在 Scriptable App 内打开 WebView。</li>
-          <li>想放到桌面：打开快捷指令，添加 Scriptable 的 <strong>Run Script</strong> 动作，选择脚本，并打开 <strong>Run In App</strong>。</li>
+          <li data-i18n-html="iosStep1">在 App Store 安装 <strong>Scriptable</strong>。</li>
+          <li data-i18n="iosStep2">在本页面点需要的脚本，选择“复制代码”。</li>
+          <li data-i18n-html="iosStep3">打开 Scriptable，点右上角 <strong>+</strong> 新建脚本。</li>
+          <li data-i18n-html="iosStep4">粘贴代码，给脚本命名，例如 <strong>YouTube Clear</strong>。</li>
+          <li data-i18n="iosStep5">点运行按钮，首次运行时允许在 Scriptable App 内打开 WebView。</li>
+          <li data-i18n-html="iosStep6">想放到桌面：打开快捷指令，添加 Scriptable 的 <strong>Run Script</strong> 动作，选择脚本，并打开 <strong>Run In App</strong>。</li>
         </ol>
       </div>
 
-      <div class="ios-note">
+      <div class="ios-note" data-i18n-html="iosNote">
         <strong>重要：</strong>不要用快捷指令的小窗口运行，必须启用 Scriptable 的 Run In App，否则脚本无法完整注入 WebView。
+      </div>
+    </section>
+
+    <section class="section-strip support-strip" id="support">
+      <div class="section-inner support-layout">
+        <div>
+          <p class="eyebrow">PayPal</p>
+          <h2 data-i18n="supportTitle">支持开发者</h2>
+          <p data-i18n="supportText">如果这个工具帮到了你，可以通过 PayPal 支持后续维护。下载仍然开放，支持完全自愿。</p>
+        </div>
+        <div class="support-card">
+          <p class="support-amount" data-i18n="supportAmount">建议支持：A$5 或任意金额</p>
+          <a class="paypal-action" id="paypal-link" href="#" target="_blank" rel="noopener" data-i18n="paypalButton">使用 PayPal 支持</a>
+          <p class="support-note" id="paypal-note" data-i18n="paypalNotConfigured">PayPal 收款链接尚未配置。请在 app.js 里填写你的 PayPal.me 或 PayPal hosted button 链接。</p>
+        </div>
       </div>
     </section>
 
     <section class="section-inner two-column" id="install">
       <div>
-        <p class="eyebrow">安装步骤</p>
-        <h2>下载后这样安装</h2>
+        <p class="eyebrow" data-i18n="installEyebrow">安装步骤</p>
+        <h2 data-i18n="installTitle">下载后这样安装</h2>
       </div>
       <ol class="steps">
-        <li>关闭旧版 YouTube Clear。</li>
-        <li>双击 <strong>YouTube.Clear-Setup-2.3.0.exe</strong>。</li>
-        <li>Windows 如果提示未知发布者，请确认文件来自此下载页。</li>
-        <li>安装完成后，从桌面快捷方式或开始菜单打开。</li>
+        <li data-i18n="installStep1">关闭旧版 YouTube Clear。</li>
+        <li data-i18n-html="installStep2">双击 <strong>YouTube.Clear-Setup-2.3.0.exe</strong>。</li>
+        <li data-i18n="installStep3">Windows 如果提示未知发布者，请确认文件来自此下载页。</li>
+        <li data-i18n="installStep4">安装完成后，从桌面快捷方式或开始菜单打开。</li>
       </ol>
     </section>
 
     <section class="section-inner verify-layout" id="verify">
       <div>
-        <p class="eyebrow">防篡改校验</p>
-        <h2>下载后核对 SHA256</h2>
-        <p>如果别人转发安装包，先核对下面的 SHA256。只要文件被改过，校验值就会不一样。</p>
+        <p class="eyebrow" data-i18n="verifyEyebrow">防篡改校验</p>
+        <h2 data-i18n="verifyTitle">下载后核对 SHA256</h2>
+        <p data-i18n="verifyText">如果别人转发安装包，先核对下面的 SHA256。只要文件被改过，校验值就会不一样。</p>
       </div>
       <div class="hash-box">
         <code id="hash-value">4C1D4AA2E3FC17FD95FC1A89243BD1AE182E4B4EA979782D8BCD5A2D98EEE57B</code>
-        <button type="button" id="copy-hash">复制</button>
+        <button type="button" id="copy-hash" data-i18n="copy">复制</button>
       </div>
       <pre class="command"><code>Get-FileHash ".\YouTube.Clear-Setup-2.3.0.exe" -Algorithm SHA256</code></pre>
     </section>
 
     <section class="section-inner notice">
-      <h2>更新方式</h2>
-      <p>以后有新版时，下载新的安装包并覆盖安装即可。通常不需要卸载旧版，也不需要重新登录。</p>
+      <h2 data-i18n="updateTitle">更新方式</h2>
+      <p data-i18n="updateText">以后有新版时，下载新的安装包并覆盖安装即可。通常不需要卸载旧版，也不需要重新登录。</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <span>YouTube Clear v2.3.0</span>
-    <span>仅从可信链接下载，避免运行未知来源安装包。</span>
+    <span data-i18n="footerTrust">仅从可信链接下载，避免运行未知来源安装包。</span>
   </footer>
 
   <script src="app.js"></script>

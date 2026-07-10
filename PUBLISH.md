@@ -6,6 +6,8 @@
 
 iPhone / iPad 的 Scriptable 脚本放在 `ios/` 目录，会随静态网站公开发布，用户可以在网页里打开或复制代码。
 
+网站支持中文 / English 切换。PayPal 支持按钮在 `app.js` 里配置，不要把 PayPal Secret 或任何 API 密钥写进前端。
+
 当前公开下载页：
 
 ```text
@@ -48,6 +50,22 @@ npm run build
 7. 修改 `download-site/index.html` 里出现的安装包文件名、版本号和 PowerShell 校验命令。
 8. 如果 iOS 脚本有更新，同步 `download-site/ios/` 里的脚本文件。
 9. 上传整个 `download-site` 文件夹。
+
+## 配置 PayPal 支持按钮
+
+在 `download-site/app.js` 里修改：
+
+```js
+paypalSupportUrl: ''
+```
+
+填入你的公开 PayPal 收款链接，例如：
+
+```js
+paypalSupportUrl: 'https://www.paypal.com/paypalme/yourname/5AUD'
+```
+
+只填写公开付款链接。不要填写 PayPal Client Secret、API Secret、账户密码或任何私密 Token。
 
 ## 部署到 Vercel
 
